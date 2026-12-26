@@ -179,8 +179,14 @@
          ${otpEmail ? `<form id="f-otp"><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required placeholder="Código del email">
            <button class="btn">Confirmar código</button></form>` : ""}
          <p id="msg" class="dim"></p>`;
-    return `<section class="card"><h2>Cuenta</h2>${bloque}</section>
+    const T = window.Tema;
+    return `<section class="card"><h2>Apariencia</h2>
+        <div class="seg">${[["auto", "Automático"], ["dia", "☀️ Día"], ["noche", "🌙 Noche"]].map(([k, n]) => `<button data-a="modo" data-v="${k}" class="${T.modo() === k ? "on" : ""}">${n}</button>`).join("")}</div>
+        <p class="dim">Color</p>
+        <div class="colores">${T.colores.map((c) => `<button data-a="color" data-v="${c.id}" class="${T.color() === c.id ? "on" : ""}" style="--c:${T.oscuro() ? c.noche : c.dia}" aria-label="${c.nombre}" title="${c.nombre}"></button>`).join("")}</div></section>
+      <section class="card"><h2>Cuenta</h2>${bloque}</section>
       <section class="card"><h2>Novedades</h2><p class="dim">Versión ${window.APP_VERSION}</p>
+        <button class="btn sec" data-a="actualizar">🔄 Forzar actualización</button>
         ${window.CHANGELOG.map(([v, f, items]) => `<h3>v${v} · ${f}</h3><ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul>`).join("")}</section>`;
   }
 
@@ -198,6 +204,12 @@
     rutaAnterior = completa;
     document.body.classList.toggle("en-examen", ruta === "examen");
     document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + (vistas[ruta] ? ruta : "inicio")));
+  }
+
+  function botonModo() {
+    const b = $("#modo"), osc = window.Tema.oscuro();
+    b.textContent = osc ? "☀️" : "🌙";
+    b.setAttribute("aria-label", osc ? "Cambiar a modo día" : "Cambiar a modo noche");
   }
 
   function verSenal(id) {
@@ -219,7 +231,28 @@
     location.replace("#informe/" + ex.id);
   }
 
+  // Borra sólo la caché y el service worker propios (el origen se comparte con las otras apps BONA).
+  // Los exámenes viven en localStorage, no se tocan.
+  async function actualizar() {
+    try {
+      // Sin conexión no se borra nada: la app dejaría de abrir.
+      const r = await fetch("./sw.js?" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+    } catch (e) { alert("No hay conexión. Probá de nuevo cuando tengas internet."); return; }
+    try {
+      if ("caches" in window) await Promise.all((await caches.keys()).filter((k) => k.startsWith("bonamoto-")).map((k) => caches.delete(k)));
+      if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration("./");
+        if (reg && reg.scope === new URL("./", location.href).href) await reg.unregister();
+      }
+    } finally { location.reload(); }
+  }
+
   const acciones = {
+    alternar() { window.Tema.ponerModo(window.Tema.oscuro() ? "dia" : "noche"); },
+    modo(v) { window.Tema.ponerModo(v); },
+    color(v) { window.Tema.ponerColor(v); },
+    actualizar,
     nivel(v) { localStorage.setItem("bonamoto-nivel", v); render(); },
     empezar() {
       if (datos.enCurso.ex && !confirm("Ya tenés un examen en curso. ¿Descartarlo y empezar otro?")) return;
@@ -276,6 +309,8 @@
   }
 
   window.addEventListener("hashchange", render);
+  window.addEventListener("tema", () => { botonModo(); if (location.hash === "#cuenta") refrescar(); });
+  botonModo();
   render();
 
   window.Sync.init({

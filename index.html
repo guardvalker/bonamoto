@@ -12,25 +12,33 @@
 <link rel="apple-touch-icon" href="./icons/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <title>BonaMoto</title>
+<script src="tema.js"></script>
 <style>
+/* --accent y --on-accent los pisa tema.js según el color elegido */
 :root{
-  --bg:#e6e9ef; --card:#fff; --card2:#eff1f5; --line:#ccd0da; --text:#4c4f69; --dim:#6c6f85;
-  --accent:#117a80; --on-accent:#fff; --ok:#2f7d1f; --warn:#b06a00; --bad:#d20f39;
+  color-scheme:light;
+  --bg:#f2f3f8; --card:#fff; --card2:#e8eaf2; --line:#c3c7d6; --text:#1c1e2e; --dim:#474b63;
+  --accent:#0f6b70; --on-accent:#fff; --ok:#1f6b12; --warn:#8a5000; --bad:#b80c32;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#181825; --card:#1e1e2e; --card2:#313244; --line:#45475a; --text:#cdd6f4; --dim:#a6adc8;
-  --accent:#94e2d5; --on-accent:#11111b; --ok:#a6e3a1; --warn:#f9e2af; --bad:#f38ba8;
-}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#26283a; --card:#33364c; --card2:#434761; --line:#666b8c; --text:#f6f7ff; --dim:#d0d5ea;
+  --accent:#a6efe3; --on-accent:#11111b; --ok:#b8f0b2; --warn:#ffe9b8; --bad:#ffa8bf;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 /* scroll interno (no del body): evita el desenfoque de iOS bajo la status bar */
 #app{position:fixed;inset:0;display:flex;flex-direction:column}
-header{padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;border-bottom:1px solid var(--line);font-weight:700;font-size:19px;display:flex;align-items:center;gap:8px}
+header{padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;border-bottom:2px solid var(--accent);background:#181825;color:#fff;font-weight:700;font-size:19px;display:flex;align-items:center;gap:8px}
+#modo{margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid #585b70;background:#313244;font-size:17px;padding:0;cursor:pointer}
+.colores{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.colores button{width:44px;height:44px;border-radius:50%;border:3px solid var(--card);background:var(--c);outline:2px solid var(--line);cursor:pointer;padding:0}
+.colores button.on{outline:3px solid var(--text)}
 header img{width:28px;height:28px}
 main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px 24px}
 main>*{max-width:640px;margin-left:auto;margin-right:auto}
 nav{display:flex;border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav a{flex:1;text-align:center;padding:7px 2px;font-size:11px;color:var(--dim);text-decoration:none}
+nav a{flex:1;text-align:center;padding:7px 2px;font-size:12px;color:var(--dim);text-decoration:none}
 nav a span{display:block;font-size:20px}
 nav a.on{color:var(--accent);font-weight:700}
 .en-examen nav{display:none}
@@ -97,21 +105,28 @@ blockquote{margin:10px 0;padding:8px 12px;border-left:4px solid var(--line);colo
 </head>
 <body>
 <div id="app">
-  <header><img src="icons/icon-192.png" alt="">BonaMoto</header>
+  <header><img src="icons/icon-192.png" alt="">BonaMoto<button type="button" id="modo" data-a="alternar"></button></header>
   <main id="main"></main>
   <nav>
     <a href="#inicio"><span>📝</span>Examen</a>
     <a href="#estudiar"><span>📖</span>Estudiar</a>
     <a href="#senales"><span>🚸</span>Señales</a>
     <a href="#informe"><span>📊</span>Informe</a>
-    <a href="#cuenta"><span>👤</span>Cuenta</a>
+    <a href="#cuenta"><span>⚙️</span>Ajustes</a>
   </nav>
 </div>
 <dialog id="dlg"></dialog>
 <script>
   // Al publicar cambios: subir APP_VERSION, sumar entrada al CHANGELOG y subir CACHE en sw.js.
-  window.APP_VERSION = "1.0.1";
+  window.APP_VERSION = "1.1.0";
   window.CHANGELOG = [
+    ["1.1.0", "26/12/2026", [
+      "Colores más claros y con más contraste, para leer mejor.",
+      "Modo día, noche o automático (botón arriba a la derecha).",
+      "Cinco colores para elegir en Ajustes.",
+      "Botón para forzar la actualización de la app.",
+      "Versión para instalar en Android (APK)."
+    ]],
     ["1.0.1", "26/12/2026", ["Ícono nuevo."]],
     ["1.0.0", "26/12/2026", [
       "Primera versión: guía de estudio completa de Vicente López explicada por temas.",
