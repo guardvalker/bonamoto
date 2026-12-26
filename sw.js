@@ -1,4 +1,4 @@
-const CACHE = "bonamoto-v1";
+const CACHE = "bonamoto-v2";
 const SENALES = 217;
 const ASSETS = ["./", "./index.html", "./manifest.json", "./config.js", "./preguntas.js", "./estudio.js",
   "./senales.js", "./motor.js", "./sync.js", "./app.js", "./vendor/supabase.js", "./icons/icon-192.png"]
