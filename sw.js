@@ -1,0 +1,34 @@
+const CACHE = "bonamoto-v1";
+const SENALES = 217;
+const ASSETS = ["./", "./index.html", "./manifest.json", "./config.js", "./preguntas.js", "./estudio.js",
+  "./senales.js", "./motor.js", "./sync.js", "./app.js", "./vendor/supabase.js", "./icons/icon-192.png"]
+  .concat(Array.from({ length: SENALES }, (_, i) => `./senales/s${String(i).padStart(3, "0")}.webp`));
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))));
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (e) => {
+  // Sólo las cachés propias: el origen se comparte con las otras apps BONA.
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("bonamoto-") && k !== CACHE).map((k) => caches.delete(k)))));
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", (e) => {
+  const url = new URL(e.request.url);
+  // Lo de Supabase nunca se cachea.
+  if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  if (url.pathname.includes("/senales/")) {
+    e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request)));
+    return;
+  }
+  e.respondWith(
+    fetch(e.request, { cache: "no-cache" })
+      .then((res) => {
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
+        return res;
+      })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }))
+  );
+});
