@@ -171,7 +171,7 @@ V.vehiculo = [
   ],
   [ // 5 sin patente
     [1, "Se puede circular sin patente si la moto es nueva.", false, "Está prohibido circular sin ella."],
-    [2, "A un auto se le cayó la chapa patente. ¿Cómo se considera circular así?", "Falta grave|Falta leve|Permitido por 30 días|Permitido con la cédula verde", "Sin patente no se circula."],
+    [2, "A tu moto se le cayó la chapa patente. ¿Cómo se considera circular así?", "Falta grave|Falta leve|Permitido por 30 días|Permitido con la cédula verde", "Sin patente no se circula."],
     [4, "Llevás la patente dentro de la mochila y la cédula verde en el bolsillo. ¿Está bien?", "No, la patente debe estar en su lugar destinado; es falta grave|Sí, porque la llevás encima y podés mostrarla cuando quieran|Sí, porque la cédula verde identifica al vehículo y la reemplaza|No, pero es una falta leve si la mostrás cuando te la piden", "En el lugar destinado, sin excepción."],
   ],
   [ // 6 dónde la patente
@@ -181,17 +181,17 @@ V.vehiculo = [
   ],
   [ // 7 hipoacúsicos
     [3, "Las chapas con forma de bandera a cuadros rojos y amarillos identifican a un conductor hipoacúsico.", true, "Personas con problemas de audición."],
-    [3, "Ves un auto con banderitas a cuadros rojos y amarillos junto a la patente. ¿Qué indica?", "Que quien conduce tiene problemas de audición|Que es un vehículo de emergencia|Que es un principiante|Que transporta carga peligrosa", "Conviene no contar con que escuche la bocina."],
+    [3, "Vas en moto y ves un auto con banderitas a cuadros rojos y amarillos junto a la patente. ¿Qué indica?", "Que quien conduce tiene problemas de audición|Que es un vehículo de emergencia|Que es un principiante|Que transporta carga peligrosa", "Conviene no contar con que escuche la bocina."],
     [4, "¿De qué colores son los cuadros del distintivo de conductor hipoacúsico?", "Rojos y amarillos|Negros y amarillos|Rojos y blancos|Azules y amarillos", "Rojo y amarillo."],
   ],
   [ // 8 ubicación chapas hipoacúsicos
     [3, "El distintivo de hipoacúsico va una atrás junto a la patente y en cada guardabarros delantero.", true, "Se ve de atrás y de adelante."],
     [3, "El distintivo de hipoacúsico se coloca únicamente en la parte delantera.", false, "También atrás, junto a la patente."],
-    [4, "¿Cuántas ubicaciones describe la guía para las chapas de un conductor hipoacúsico en un auto?", "Tres: atrás junto a la patente y en los dos guardabarros delanteros|Una sola: atrás, junto a la patente del vehículo|Dos: una adelante y una atrás, centradas en los paragolpes|Cuatro: una en cada puerta, a la altura de las ventanillas", "Una atrás y dos adelante."],
+    [4, "Vas en moto detrás de un auto con chapas de conductor hipoacúsico. ¿Cuántas ubicaciones describe la guía para esas chapas en un auto?", "Tres: atrás junto a la patente y en los dos guardabarros delanteros|Una sola: atrás, junto a la patente del vehículo|Dos: una adelante y una atrás, centradas en los paragolpes|Cuatro: una en cada puerta, a la altura de las ventanillas", "Una atrás y dos adelante."],
   ],
   [ // 9 luces al circular
     [1, "Circulando de día en moto, las luces bajas van encendidas.", true, "Siempre encendidas."],
-    [2, "Es mediodía, hay sol pleno y vas en auto. ¿Qué luces llevás?", "Las bajas|Ninguna|Las altas|Las balizas", "Luces bajas encendidas."],
+    [2, "Es mediodía, hay sol pleno y vas en moto. ¿Qué luces llevás?", "Las bajas|Ninguna|Las altas|Las balizas", "Luces bajas encendidas."],
     [4, "¿Cuándo se puede circular con las luces apagadas?", "Nunca|De día con buen clima|En avenidas iluminadas|Cuando el vehículo es una moto", "Las bajas se llevan encendidas."],
   ],
   [ // 10 zona urbana
@@ -206,7 +206,7 @@ V.vehiculo = [
   ],
   [ // 12 puesta a punto
     [2, "Si el motor anda desparejo se puede dejar la reparación para más adelante, no afecta la seguridad.", false, "Debe repararse de inmediato."],
-    [2, "Notás que tu auto consume mucho más y echa humo. ¿Qué corresponde?", "Repararlo de inmediato|Esperar a la próxima VTV|Circular sólo de día|Usar otro combustible y seguir", "Mala puesta a punto: reparar ya."],
+    [2, "Notás que tu moto consume mucho más y echa humo. ¿Qué corresponde?", "Repararlo de inmediato|Esperar a la próxima VTV|Circular sólo de día|Usar otro combustible y seguir", "Mala puesta a punto: reparar ya."],
     [4, "¿Cuál es la conducta correcta ante una puesta a punto incorrecta, aunque el vehículo todavía funcione?", "Repararlo de inmediato|Repararlo recién si se detiene|Usarlo sólo en trayectos cortos|Repararlo antes del próximo viaje largo", "No se posterga."],
   ],
   [ // 13 consecuencias puesta a punto
@@ -215,14 +215,14 @@ V.vehiculo = [
     [4, "¿Cuál de estas NO es consecuencia de una mala puesta a punto según la guía?", "Menor desgaste del motor|Mayor consumo|Más contaminación|Más probabilidad de fallas", "Todo lo demás empeora."],
   ],
   [ // 14 pinchadura
-    [1, "Se te pincha una cubierta manejando un auto en la ruta. ¿Qué hacés?", "Reduzco, pongo giro a la derecha y voy a la banquina fuera de los carriles|Freno de golpe donde estoy|Sigo a la misma velocidad|Me detengo en el carril izquierdo", "Señalizar y salir de los carriles."],
+    [1, "Se te pincha una cubierta yendo en moto por la ruta. ¿Qué hacés?", "Reduzco, pongo giro a la derecha y voy a la banquina fuera de los carriles|Freno de golpe donde estoy|Sigo a la misma velocidad|Me detengo en el carril izquierdo", "Señalizar y salir de los carriles."],
     [2, "Ante una pinchadura conviene frenar a fondo en el mismo carril.", false, "Se disminuye la marcha y se va a la banquina."],
     [4, "Ordená correctamente lo que hacés ante un desperfecto en ruta.", "Disminuyo la marcha, señalizo a la derecha y salgo de los carriles|Freno a fondo, señalizo y salgo|Salgo de golpe y después señalizo|Señalizo a la izquierda, reduzco y me detengo en el medio", "Reducir, avisar, salir."],
   ],
   [ // 15 giro al pinchar
     [2, "Para salir hacia la banquina por una falla se usa el giro derecho.", true, "La banquina está a la derecha."],
     [3, "Ante una pinchadura se coloca el giro izquierdo para ir a la banquina.", false, "Se coloca el derecho."],
-    [4, "Un camión pierde presión en una rueda del lado izquierdo en plena ruta. ¿Qué luz de giro pone para apartarse a la banquina?", "La derecha|La izquierda, por la rueda afectada|Ninguna, usa luz alta|Cualquiera de las dos", "La señal indica hacia dónde vas, no qué rueda falla."],
+    [4, "Tu moto empieza a perder aire en plena ruta. ¿Qué luz de giro ponés para apartarte a la banquina?", "La derecha|La izquierda, para avisar que vas lento|Ninguna, usás luz alta|Cualquiera de las dos", "La señal indica hacia dónde vas, no qué rueda falla."],
   ],
   [ // 16 guardabarros
     [1, "Los guardabarros son obligatorios en una motocicleta.", true, "Obligatorios."],

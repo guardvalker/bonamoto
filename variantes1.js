@@ -12,33 +12,33 @@ V.documentacion = [
     [4, "Una conductora lleva licencia, cédula verde, seguro, patente y VTV, pero dejó el DNI en su casa. ¿Cumple con la documentación obligatoria?", "No: le falta el DNI, que es parte de la documentación personal|Sí: la licencia reemplaza al DNI como documento personal|Sí: con la cédula verde queda identificada ante el control|No: le falta el título de propiedad, que es un documento personal", "La documentación personal son dos cosas: licencia y DNI."],
   ],
   [ // 1 documentación del vehículo
-    [1, "Vas a salir en auto. ¿Qué documentación del vehículo tenés que llevar?", "Comprobante de patente, seguro, cédula verde y VTV (si corresponde)|Licencia de conducir y DNI|Cédula verde y factura de compra|Seguro y manual del fabricante", "Del vehículo: patente, seguro, Cédula Verde y VTV si corresponde. Licencia y DNI son personales."],
+    [1, "Vas a salir en moto. ¿Qué documentación del vehículo tenés que llevar?", "Comprobante de patente, seguro, cédula verde y VTV (si corresponde)|Licencia de conducir y DNI|Cédula verde y factura de compra|Seguro y manual del fabricante", "Del vehículo: patente, seguro, Cédula Verde y VTV si corresponde. Licencia y DNI son personales."],
     [2, "La licencia de conducir forma parte de la documentación del vehículo.", false, "La licencia es documentación personal, igual que el DNI."],
     [4, "¿En cuál de estas listas son TODOS documentos del vehículo?", "Cédula verde, comprobante de seguro y comprobante de patente|Cédula verde, DNI y seguro|Licencia de conducir, VTV y patente|Seguro, licencia de conducir y cédula verde", "DNI y licencia son de la persona, no del vehículo."],
   ],
   [ // 2 VTV
-    [1, "Tu auto es 0 km y lo acabás de retirar de la concesionaria. ¿Ya necesitás la VTV?", "No, se exige al cumplir un año desde 0 km|Sí, desde el primer día|Sí, a partir de los 1.000 km|No, recién a los cinco años", "La VTV se exige al tener un año desde 0 km."],
+    [1, "Tu moto es 0 km y la acabás de retirar de la concesionaria. ¿Ya necesitás la VTV?", "No, se exige al cumplir un año desde 0 km|Sí, desde el primer día|Sí, a partir de los 1.000 km|No, recién a los cinco años", "La VTV se exige al tener un año desde 0 km."],
     [2, "La VTV recién es obligatoria cuando el vehículo cumple dos años desde 0 km.", false, "Según la guía se exige al año desde 0 km."],
     [4, "Una moto salió 0 km hace 14 meses y casi no se usó: tiene 300 km. ¿Tiene que tener VTV?", "Sí, porque ya pasó un año desde 0 km|No, porque tiene muy pocos kilómetros|No, recién a los dos años|Sólo si va a circular por autopista", "Lo que cuenta es el año desde 0 km, no los kilómetros recorridos."],
   ],
   [ // 3 seguro mínimo
-    [1, "Tenés un auto. ¿Qué cobertura mínima tiene que tener tu seguro?", "Responsabilidad civil por daños a terceros, transportados o no|Todo riesgo|Robo e incendio|Daños a tu propio vehículo", "El mínimo obligatorio es la responsabilidad civil."],
+    [1, "Tenés una moto. ¿Qué cobertura mínima tiene que tener tu seguro?", "Responsabilidad civil por daños a terceros, transportados o no|Todo riesgo|Robo e incendio|Daños a tu propio vehículo", "El mínimo obligatorio es la responsabilidad civil."],
     [2, "Un seguro que sólo cubre el robo de tu moto alcanza para circular.", false, "Lo obligatorio es cubrir los daños a terceros (responsabilidad civil)."],
     [4, "Tu seguro cubre robo e incendio de la moto, pero no incluye responsabilidad civil. ¿Podés circular?", "No, falta la cobertura obligatoria de daños a terceros|Sí, cualquier seguro vigente sirve para circular|Sí, siempre que circules sin llevar acompañante|Sí, porque el robo y el incendio son daños a terceros", "Sin responsabilidad civil no estás cubierto ante daños a terceros."],
   ],
   [ // 4 terceros transportados
-    [1, "Chocás con tu auto y tu acompañante se lastima. ¿El seguro obligatorio tiene que cubrirlo?", "Sí, cubre a terceros transportados o no|No, sólo cubre a los peatones|No, sólo cubre a los otros vehículos|Sólo si viaja en el asiento de adelante", "Terceros transportados o no: también quien viaja con vos."],
+    [1, "Te caés con la moto y tu acompañante se lastima. ¿El seguro obligatorio tiene que cubrirlo?", "Sí, cubre a terceros transportados o no|No, sólo cubre a los peatones|No, sólo cubre a los otros vehículos|Sólo si usaba chaleco además del casco", "Terceros transportados o no: también quien viaja con vos."],
     [2, "El seguro obligatorio tiene que cubrir los daños a peatones, pero no los del acompañante de una moto.", false, "El acompañante es un tercero transportado y debe estar cubierto."],
     [4, "Con tu moto lastimás a tu acompañante y a un peatón. ¿A quién tiene que cubrir, como mínimo, el seguro obligatorio?", "A los dos, porque cubre terceros transportados o no|Sólo al peatón, porque es el único tercero no transportado|Sólo al acompañante, porque viaja en tu vehículo|A ninguno, salvo que hayas contratado un seguro todo riesgo", "La responsabilidad civil alcanza a los terceros, viajen o no en tu vehículo."],
   ],
   [ // 5 qué NO es documentación
-    [1, "¿Cuál de estos papeles NO hace falta llevar al manejar un auto?", "La factura de compra del vehículo|La cédula verde|El comprobante de seguro|La licencia de conducir", "La factura no está en la lista de documentación obligatoria."],
+    [1, "¿Cuál de estos papeles NO hace falta llevar al manejar una moto?", "La factura de compra del vehículo|La cédula verde|El comprobante de seguro|La licencia de conducir", "La factura no está en la lista de documentación obligatoria."],
     [2, "El certificado de domicilio es parte de la documentación obligatoria para conducir.", false, "No figura: se piden licencia, DNI, patente, seguro, cédula verde y VTV."],
     [4, "En un control, ¿cuál de estas cosas NO integra la documentación que exige la guía?", "El título de propiedad del vehículo|El comprobante de pago de patente|La cédula verde|El DNI", "El título no está en la lista; la cédula verde sí."],
   ],
   [ // 6 moto de 8 meses
-    [2, "Tu auto tiene 6 meses desde 0 km. En un control, ¿qué todavía no te pueden exigir?", "La VTV|El seguro|La licencia de conducir|La cédula verde", "La VTV se exige recién al año."],
-    [3, "A un auto con 10 meses desde 0 km ya se le puede exigir la VTV.", false, "Recién al cumplir un año desde 0 km."],
+    [2, "Tu moto tiene 6 meses desde 0 km. En un control, ¿qué todavía no te pueden exigir?", "La VTV|El seguro|La licencia de conducir|La cédula verde", "La VTV se exige recién al año."],
+    [3, "A una moto con 10 meses desde 0 km ya se le puede exigir la VTV.", false, "Recién al cumplir un año desde 0 km."],
     [4, "Hay dos motos al día con seguro y patente: la A tiene 11 meses desde 0 km y la B, 2 años. ¿A cuál le pueden exigir la VTV?", "Sólo a la B|Sólo a la A|A las dos|A ninguna, porque las motos no hacen VTV", "La VTV corresponde a partir del año desde 0 km: la B ya lo pasó, la A no."],
   ],
   [ // 7 ley nacional
@@ -57,7 +57,7 @@ V.documentacion = [
     [4, "Elegí la afirmación FALSA sobre las leyes de tránsito.", "La 13.927 rige como ley nacional|La 24.449 es la ley nacional|La 13.927 es la ley provincial|La 24.449 da prioridad a quien ya circula en la rotonda", "La 13.927 es provincial, no nacional."],
   ],
   [ // 10 qué te habilita
-    [1, "¿Qué documento demuestra que estás autorizada o autorizado a manejar un auto?", "La licencia de conducir|La cédula verde|El DNI|La VTV", "La licencia habilita a la persona."],
+    [1, "¿Qué documento demuestra que estás autorizada o autorizado a manejar una moto?", "La licencia de conducir|La cédula verde|El DNI|La VTV", "La licencia habilita a la persona."],
     [2, "La cédula verde te habilita a manejar aunque no tengas licencia de conducir.", false, "La cédula verde identifica al vehículo; no habilita a nadie a manejar."],
     [4, "Te presta la moto un amigo, con cédula verde, seguro y VTV. Vos tenés DNI pero no licencia. ¿Podés manejarla?", "No, la licencia de conducir es obligatoria|Sí, con la cédula verde alcanza para manejarla|Sí, porque el seguro cubre a quien la conduzca|Sí, si el dueño te autoriza y llevás tu DNI", "Ningún papel del vehículo reemplaza tu licencia."],
   ],
@@ -77,12 +77,12 @@ V.normas = [
   [ // 2 semáforo verde e inspector
     [2, "El semáforo está en rojo, pero un policía te indica que avances. ¿Qué hacés?", "Avanzo, porque la autoridad está por encima de las señales|Espero el verde|Avanzo sólo si no viene nadie y me multan igual|Retrocedo", "La indicación de la autoridad prevalece."],
     [3, "Si el semáforo está en verde, podés ignorar a un inspector que te ordena frenar.", false, "La autoridad manda sobre el semáforo."],
-    [4, "Manejás un camión, tenés verde y prioridad, y un agente ordena detener a todos los que vienen por tu calle. ¿Quién tiene que frenar?", "Yo también: la orden del agente está por encima del semáforo|Sólo los autos y las motos, porque son más livianos|Nadie, porque el semáforo en verde vale más que el agente|Sólo quienes no tengan prioridad por venir de la derecha", "La autoridad vale para todos los vehículos."],
+    [4, "Vas en moto, tenés verde y prioridad, y un agente ordena detener a todos los que vienen por tu calle. ¿Quién tiene que frenar?", "Yo también: la orden del agente está por encima del semáforo|Sólo los autos y camiones, porque las motos pueden pasar por el costado|Nadie, porque el semáforo en verde vale más que el agente|Sólo quienes no tengan prioridad por venir de la derecha", "La autoridad vale para todos los vehículos."],
   ],
   [ // 3 señal vs regla
     [2, "En un cruce, una señal le da el paso al otro vehículo aunque vos venís por la derecha. ¿Quién pasa?", "El otro, porque la señal está por encima de la regla general|Yo, porque vengo por la derecha|El que llegue primero|El vehículo más chico", "Señales antes que reglamentaciones."],
     [3, "La regla de prioridad de la derecha anula lo que diga una señal de tránsito.", false, "Es al revés: la señal está por encima."],
-    [4, "Venís por la derecha en tu auto, pero tu calle tiene un cartel de PARE. Por la izquierda viene una moto sin ningún cartel. ¿Qué corresponde?", "Me detengo: el PARE está por encima de la prioridad de la derecha|Paso, porque vengo por la derecha y eso anula el PARE|Paso, porque el auto es más grande que la moto y se ve mejor|La moto frena por manejo defensivo y yo sigo sin detenerme", "Las señales le ganan a la regla general."],
+    [4, "Venís en moto por la derecha, pero tu calle tiene un cartel de PARE. Por la izquierda viene un auto sin ningún cartel. ¿Qué corresponde?", "Me detengo: el PARE está por encima de la prioridad de la derecha|Paso, porque vengo por la derecha y eso anula el PARE|Paso, porque la moto es angosta y cruza más rápido|El auto frena por manejo defensivo y yo sigo sin detenerme", "Las señales le ganan a la regla general."],
   ],
   [ // 4 código sin carteles
     [1, "En un camino sin ningún cartel, el Código de Tránsito se sigue aplicando.", true, "Siempre debe respetarse, haya o no carteles."],
@@ -95,12 +95,12 @@ V.normas = [
     [4, "¿Cuál de estas conductas es un ejemplo de manejo defensivo?", "Frenar aunque tengas prioridad, porque el otro no la va a respetar|Avanzar con decisión para que el otro entienda que tenés prioridad|Acelerar para salir del cruce antes que el otro|Seguir sin frenar porque la culpa sería del otro", "Tener razón no evita el golpe."],
   ],
   [ // 6 prioridad y auto que no frena
-    [2, "Vas en auto por la derecha y un camión por la izquierda no frena. Según el manejo defensivo, ¿qué hacés?", "Freno y lo dejo pasar|Sigo, porque la prioridad es mía|Acelero para ganarle|Toco bocina y sigo", "Ceder tu derecho para cuidarte."],
+    [2, "Vas en moto por la derecha y un camión por la izquierda no frena. Según el manejo defensivo, ¿qué hacés?", "Freno y lo dejo pasar|Sigo, porque la prioridad es mía|Acelero para ganarle|Toco bocina y sigo", "Ceder tu derecho para cuidarte."],
     [3, "Si tenés la prioridad, el manejo defensivo te obliga a usarla aunque el otro no frene.", false, "Se cede el derecho propio para evitar el daño."],
     [4, "Vas en moto por la avenida principal y un auto se asoma desde la secundaria sin intención de parar. ¿Qué es lo correcto?", "Reducir y cederle el paso aunque la prioridad sea mía|Mantener la velocidad porque voy por la principal|Pasarlo en zig-zag sin reducir|Hacer luces y seguir igual", "La prioridad no te protege del golpe."],
   ],
   [ // 7 picadas sanción
-    [1, "Dos autos corren una picada. ¿Qué sanción prevé la guía?", "Arresto de 30 a 60 días|Sólo una multa|Arresto de 3 a 6 días|Una charla de educación vial", "Picadas: 30 a 60 días de arresto."],
+    [1, "Dos motos corren una picada. ¿Qué sanción prevé la guía?", "Arresto de 30 a 60 días|Sólo una multa|Arresto de 3 a 6 días|Una charla de educación vial", "Picadas: 30 a 60 días de arresto."],
     [2, "Correr picadas en moto se sanciona con 30 a 60 días de arresto.", true, "Rige para quien corre picadas, sea cual sea el vehículo."],
     [4, "¿Cuál es el MÁXIMO de arresto por correr picadas?", "60 días|30 días|90 días|45 días", "El rango es de 30 a 60 días."],
   ],
@@ -115,18 +115,18 @@ V.normas = [
     [4, "Dos personas corren una picada: una tiene 17 años y la otra 19. ¿A cuál se le puede aplicar el arresto?", "Sólo a la de 19|Sólo a la de 17|A las dos|A ninguna si no hubo choque", "Arresto: desde los 18 años."],
   ],
   [ // 10 manos libres
-    [1, "Manejás un auto con el celular conectado al parlante en manos libres. ¿Está permitido hablar?", "No, el manos libres también está prohibido|Sí, porque las dos manos quedan en el volante|Sí, en llamadas cortas|Sí, si el volumen es bajo", "Se prohíbe el celular incluso con manos libres."],
+    [1, "Vas en moto con el celular conectado al intercomunicador del casco, en manos libres. ¿Está permitido hablar?", "No, el manos libres también está prohibido|Sí, porque las dos manos quedan en el manubrio|Sí, en llamadas cortas|Sí, si el volumen es bajo", "Se prohíbe el celular incluso con manos libres."],
     [2, "Usar el celular con manos libres mientras se maneja está permitido.", false, "Está prohibido, inclusive el manos libres."],
     [4, "¿En cuál de estos casos se está infringiendo la norma sobre el celular?", "Atender con manos libres mientras se circula despacio|Atender después de estacionar en un lugar permitido|Llevar el celular guardado y apagado|Revisar el recorrido antes de arrancar, con el vehículo estacionado", "La prohibición es mientras se conduce, aunque sea manos libres y a baja velocidad."],
   ],
   [ // 11 intercomunicador
     [2, "Dos motos van juntas y sus conductores charlan por intercomunicador en el casco. ¿Está permitido?", "No, está prohibido todo intercomunicador auditivo al conducir|Sí, entre motos sí|Sí, si no superan los 40 km/h|Sí, si es sólo un oído", "La prohibición es total."],
     [2, "Un intercomunicador de casco está permitido porque no obliga a soltar el manubrio.", false, "Está prohibido cualquier elemento de intercomunicación auditiva."],
-    [4, "Conduciendo un camión, una persona usa un auricular en un solo oído para coordinar entregas. ¿Corresponde?", "No, cualquier intercomunicador auditivo está prohibido|Sí, porque el otro oído queda libre para oír el tránsito|Sí, porque es un uso laboral y no una charla personal|Sí, siempre que no toque el aparato mientras conduce", "No hay excepción por usar un solo oído o por trabajo."],
+    [4, "Una persona que hace repartos en moto usa un auricular en un solo oído para coordinar entregas. ¿Corresponde?", "No, cualquier intercomunicador auditivo está prohibido|Sí, porque el otro oído queda libre para oír el tránsito|Sí, porque es un uso laboral y no una charla personal|Sí, siempre que no toque el aparato mientras conduce", "No hay excepción por usar un solo oído o por trabajo."],
   ],
   [ // 12 bocina en ciudad
     [1, "Tocar bocina sin necesidad en la ciudad está prohibido.", true, "En zona urbana se prohíbe su uso indebido."],
-    [2, "Estás en una calle de la ciudad y el auto de adelante tarda en arrancar. ¿Podés tocarle bocina para apurarlo?", "No, sería un uso indebido de la bocina|Sí, después de 5 segundos|Sí, si es un solo toque|Sí, si vas en moto", "La bocina no es para apurar."],
+    [2, "Vas en moto por la ciudad y el auto de adelante tarda en arrancar. ¿Podés tocarle bocina para apurarlo?", "No, sería un uso indebido de la bocina|Sí, después de 5 segundos|Sí, si es un solo toque|Sí, porque las motos pueden avisar así", "La bocina no es para apurar."],
     [4, "¿Cuál de estos usos de la bocina en zona urbana es correcto?", "Advertir tu presencia cuando es indispensable para evitar un accidente|Saludar a otro motociclista que va en sentido contrario|Avisar al de adelante que el semáforo ya cambió a verde|Tocar antes de cruzar cada bocacalle como precaución habitual", "Sólo para advertir en caso indispensable."],
   ],
   [ // 13 cuándo bocina
@@ -135,37 +135,37 @@ V.normas = [
     [4, "Elegí la frase correcta sobre la bocina.", "En zona urbana se prohíbe su uso indebido, pero sirve para advertir si es indispensable|En zona urbana está prohibida en todos los casos, sin excepción|En zona rural está prohibida y en la ciudad permitida|Se puede usar libremente si el vehículo es una moto", "Indebido no significa nunca."],
   ],
   [ // 14 alcohol permitido
-    [1, "Vas a manejar un auto. ¿Cuánto alcohol en sangre podés tener?", "Ninguno|Hasta 0,5 g/l|Hasta 0,2 g/l|Lo que no se note al hablar", "Tolerancia cero."],
-    [2, "Los conductores de auto pueden tener hasta 0,5 g/l de alcohol; los motociclistas, nada.", false, "Según la guía no se permite ningún residuo al conducir."],
+    [1, "Vas a manejar tu moto. ¿Cuánto alcohol en sangre podés tener?", "Ninguno|Hasta 0,5 g/l|Hasta 0,2 g/l|Lo que no se note al hablar", "Tolerancia cero."],
+    [2, "Quien maneja una moto puede tener hasta 0,2 g/l de alcohol en sangre.", false, "Según la guía no se permite ningún residuo al conducir."],
     [4, "¿Para quién rige la tolerancia cero de alcohol según la guía?", "Para cualquiera que conduzca|Sólo para motociclistas|Sólo para choferes profesionales|Sólo para menores de 21 años", "No está permitido conducir con ningún residuo de alcohol."],
   ],
   [ // 15 un vaso
-    [1, "Se puede manejar un auto después de tomar una sola copa de vino.", false, "Tolerancia cero: ni una copa."],
+    [1, "Se puede manejar una moto después de tomar una sola copa de vino.", false, "Tolerancia cero: ni una copa."],
     [2, "En un asado tomaste un solo vaso de fernet y tenés que volver en moto. ¿Qué corresponde?", "No manejar|Manejar despacio|Manejar sólo por calles|Tomar un café y salir", "Ningún residuo de alcohol está permitido."],
     [4, "Una persona tomó media lata de cerveza, se siente perfectamente y el viaje es de tres cuadras. ¿Puede manejar?", "No, no se permite ningún residuo de alcohol|Sí, porque el viaje es muy corto|Sí, porque se siente bien|Sí, porque es menos de una lata entera", "Ni la distancia ni la sensación cambian la regla."],
   ],
   [ // 16 residuo al otro día
     [2, "Si ya dormiste, podés manejar aunque te quede un poco de alcohol en sangre.", false, "Ningún residuo está permitido."],
-    [3, "Manejás un camión y de la cena de anoche todavía te queda un rastro de alcohol en sangre. ¿Podés salir?", "No|Sí, pasaron más de 8 horas|Sí, si es menos de 0,2 g/l|Sí, por ruta", "La tolerancia es cero."],
+    [3, "Vas a salir en moto y de la cena de anoche todavía te queda un rastro de alcohol en sangre. ¿Podés salir?", "No|Sí, pasaron más de 8 horas|Sí, si es menos de 0,2 g/l|Sí, por ruta", "La tolerancia es cero."],
     [4, "Tu control de alcoholemia da 0,1 g/l, una cifra muy baja. ¿Está permitido que conduzcas?", "No, cualquier valor mayor a cero está prohibido|Sí, porque está por debajo del límite de 0,2 g/l|Sí, porque está muy por debajo del límite de 0,5 g/l|Sí, siempre que vayas solo y circules por calles", "Tolerancia cero significa cero."],
   ],
   [ // 17 menor responsable
-    [2, "Una persona menor de edad choca un auto con licencia autorizada por su madre. ¿Quién responde civilmente?", "La madre, que firmó la autorización|La persona menor|La aseguradora únicamente|El dueño del otro auto", "Responde quien firmó la autorización."],
+    [2, "Una persona menor de edad choca en moto, con licencia autorizada por su madre. ¿Quién responde civilmente?", "La madre, que firmó la autorización|La persona menor|La aseguradora únicamente|El dueño del otro auto", "Responde quien firmó la autorización."],
     [3, "Si un menor con licencia provoca un accidente, el responsable civil es el propio menor.", false, "Es quien firmó la autorización: padre o tutor."],
     [4, "Un menor, autorizado para sacar la licencia por su tutor, choca manejando la moto de un tío. ¿Quién responde civilmente según la guía?", "El tutor que firmó la autorización|El tío, por ser el dueño de la moto|El menor|El padre, aunque no haya firmado", "Manda la firma de la autorización."],
   ],
   [ // 18 culposo
     [2, "«Culposo» quiere decir que hubo intención de provocar el daño.", false, "Es al revés: no hubo intención."],
-    [2, "Dos autos chocan porque uno de los conductores se descuidó, sin querer dañar a nadie. El hecho es…", "Culposo|Doloso|Intencional|Inevitable", "Sin intención: culposo."],
-    [4, "¿Cuál de estos hechos NO sería culposo?", "Embestir a propósito a otro vehículo|Chocar por mirar para otro lado|Atropellar a alguien por una distracción|Rozar un auto por calcular mal la distancia", "Si hay intención, deja de ser culposo."],
+    [2, "Dos motos chocan porque quien manejaba una se descuidó, sin querer dañar a nadie. El hecho es…", "Culposo|Doloso|Intencional|Inevitable", "Sin intención: culposo."],
+    [4, "¿Cuál de estos hechos, yendo en moto, NO sería culposo?", "Embestir a propósito a otro vehículo|Chocar por mirar para otro lado|Atropellar a alguien por una distracción|Rozar un auto al calcular mal la distancia", "Si hay intención, deja de ser culposo."],
   ],
   [ // 19 distracción y atropello
-    [2, "Un camionero no ve a un ciclista por distraerse y lo lastima. ¿Cómo se califica?", "Culposo|Doloso|Intencional|Sin responsabilidad", "Hay responsabilidad pero no intención."],
+    [2, "Vas en moto, te distraés y lastimás a un ciclista. ¿Cómo se califica?", "Culposo|Doloso|Intencional|Sin responsabilidad", "Hay responsabilidad pero no intención."],
     [3, "Si el daño fue sin querer, el conductor no tiene ninguna responsabilidad.", false, "Es culposo: no hubo intención, pero sí responsabilidad."],
     [4, "En el lenguaje de los accidentes de tránsito, «fue culposo» quiere decir que…", "No hubo intención de provocar el daño|No hubo culpa de nadie|Hubo intención de provocar el daño|La culpa fue de la víctima", "La palabra confunde: culposo no es «a propósito»."],
   ],
   [ // 20 auriculares
-    [1, "¿Se puede manejar un auto escuchando por auriculares?", "No, está prohibido|Sí, con volumen bajo|Sí, en autopista|Sí, si es sólo música", "Los intercomunicadores auditivos están prohibidos al conducir."],
+    [1, "¿Se puede manejar una moto escuchando música por auriculares?", "No, está prohibido|Sí, con volumen bajo|Sí, en autopista|Sí, si es sólo música", "Los intercomunicadores auditivos están prohibidos al conducir."],
     [2, "De día está permitido usar auriculares en la moto.", false, "No hay excepción de horario."],
     [4, "Frenado en un semáforo en moto, alguien se pone auriculares y arranca con ellos puestos. ¿Está bien?", "No, no se pueden usar mientras se conduce|Sí, porque se los puso detenido|Sí, si no atiende llamadas|Sí, debajo del casco no cuenta", "Lo que se prohíbe es usarlos al conducir."],
   ],

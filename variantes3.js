@@ -2,9 +2,9 @@
 (function (V) {
 V.velocidad = [
   [ // 0 máx calle
-    [1, "Vas en auto por una calle sin carteles. ¿Cuál es tu velocidad máxima?", "40 km/h|60 km/h|30 km/h|50 km/h", "Calles: máxima 40."],
+    [1, "Vas en moto por una calle sin carteles. ¿Cuál es tu velocidad máxima?", "40 km/h|60 km/h|30 km/h|50 km/h", "Calles: máxima 40."],
     [2, "En una calle, una moto puede ir a 55 km/h si no hay tránsito.", false, "La máxima en calles es 40."],
-    [4, "Una moto y un auto van por la misma calle, sin carteles; la moto a 45 km/h y el auto a 38. ¿Quién excede la máxima?", "Sólo la moto|Sólo el auto|Los dos|Ninguno", "El límite en calles es 40."],
+    [4, "Vas en moto a 45 km/h por una calle sin carteles y delante va un auto a 38. ¿Quién excede la máxima?", "Sólo yo|Sólo el auto|Los dos|Ninguno", "El límite en calles es 40."],
   ],
   [ // 1 mín calle
     [2, "La velocidad mínima en calles es de 20 km/h.", true, "La mitad de la máxima."],
@@ -12,9 +12,9 @@ V.velocidad = [
     [4, "¿Entre qué valores se circula normalmente por una calle sin señalización especial?", "Entre 20 y 40 km/h|Entre 10 y 40 km/h|Entre 30 y 60 km/h|Entre 20 y 60 km/h", "Calle: 20 a 40."],
   ],
   [ // 2 máx avenida
-    [1, "Manejás un auto por una avenida sin carteles. ¿Máxima?", "60 km/h|40 km/h|80 km/h|70 km/h", "Avenidas: 60."],
+    [1, "Vas en moto por una avenida sin carteles. ¿Máxima?", "60 km/h|40 km/h|80 km/h|70 km/h", "Avenidas: 60."],
     [2, "Sin señalización en contrario, la máxima en avenidas es de 70 km/h.", false, "Es de 60."],
-    [4, "Un auto dobla desde una avenida hacia una calle, sin carteles en ninguna. ¿Cómo cambia su velocidad máxima?", "Baja de 60 a 40 km/h|Baja de 70 a 40 km/h|Baja de 60 a 30 km/h|No cambia", "Avenida 60, calle 40."],
+    [4, "Doblás con la moto desde una avenida hacia una calle, sin carteles en ninguna. ¿Cómo cambia tu velocidad máxima?", "Baja de 60 a 40 km/h|Baja de 70 a 40 km/h|Baja de 60 a 30 km/h|No cambia", "Avenida 60, calle 40."],
   ],
   [ // 3 mín avenida
     [2, "La velocidad mínima en avenidas es de 30 km/h.", true, "Avenida: 60/30."],
@@ -28,18 +28,18 @@ V.velocidad = [
   ],
   [ // 5 ferro
     [2, "En un paso a nivel sin barreras ni señales, la máxima es de 20 km/h.", true, "Para poder frenar."],
-    [3, "Manejás un camión y llegás a un cruce de vías sin señalización ni barreras. ¿Velocidad máxima?", "20 km/h|40 km/h|30 km/h|80 km/h", "Vale para cualquier vehículo."],
+    [3, "Vas en moto y llegás a un cruce de vías sin señalización ni barreras. ¿Velocidad máxima?", "20 km/h|40 km/h|30 km/h|80 km/h", "Vale para todos los vehículos, motos incluidas."],
     [4, "¿En cuál de estos casos la máxima es la misma que en un paso a nivel sin señales ni barreras?", "Junto a un hospital|En una calle cualquiera|En niebla con una sola V|Bajo lluvia", "Las dos son 20 km/h."],
   ],
   [ // 6 máx autopista
     [1, "En autopista, sin carteles, una moto puede ir como máximo a 130 km/h.", true, "Autopista: 130."],
-    [2, "Manejás un auto en una autopista de la Provincia sin carteles. ¿Máxima?", "130 km/h|120 km/h|110 km/h|140 km/h", "130 si no se indica otra cosa."],
+    [2, "Vas en moto por una autopista de la Provincia sin carteles. ¿Máxima?", "130 km/h|120 km/h|110 km/h|140 km/h", "130 si no se indica otra cosa."],
     [4, "Salís de una semiautopista y entrás a una autopista, sin carteles. ¿Cómo cambia la máxima?", "Sube de 120 a 130 km/h|Sube de 110 a 130 km/h|Sube de 100 a 120 km/h|Sigue en 120 km/h", "Semiautopista 120; autopista 130."],
   ],
   [ // 7 mín autopista
     [3, "La velocidad mínima en autopista, salvo señalización, es de 65 km/h.", true, "65 km/h."],
     [3, "La mínima en autopista es de 60 km/h.", false, "60 es la de semiautopista; autopista: 65."],
-    [4, "Un auto va a 62 km/h sin motivo y sin carteles que indiquen otra cosa. ¿Dónde está por debajo de la mínima?", "En autopista, pero no en semiautopista|En semiautopista, pero no en autopista|En las dos|En ninguna", "Mínimas: semiautopista 60, autopista 65."],
+    [4, "Vas en moto a 62 km/h sin motivo y sin carteles que indiquen otra cosa. ¿Dónde estás por debajo de la mínima?", "En autopista, pero no en semiautopista|En semiautopista, pero no en autopista|En las dos|En ninguna", "Mínimas: semiautopista 60, autopista 65."],
   ],
   [ // 8 AUSA
     [2, "En las autopistas de CABA la máxima es de 100 km/h.", true, "AUSA: 100."],
@@ -57,29 +57,29 @@ V.velocidad = [
     [4, "¿Qué par de mínimas es correcto? (semiautopista / autopista)", "60 / 65 km/h|65 / 60 km/h|50 / 65 km/h|60 / 50 km/h", "Semi 60, autopista 65."],
   ],
   [ // 11 rural motos
-    [2, "En ruta, una moto tiene la misma máxima que un auto: 110 km/h.", true, "Autos, camionetas y motos: 110."],
-    [2, "Vas en camioneta por una ruta rural. ¿Máxima?", "110 km/h|90 km/h|80 km/h|130 km/h", "Autos, camionetas y motos: 110."],
-    [4, "En la misma ruta van una moto, un colectivo y un camión. ¿Sus máximas, en ese orden?", "110, 90 y 80 km/h|110, 80 y 90 km/h|90, 90 y 80 km/h|130, 90 y 80 km/h", "Moto 110, pasajeros 90, camión 80."],
+    [2, "En ruta, la moto tiene la misma máxima que un auto: 110 km/h.", true, "Autos, camionetas y motos: 110."],
+    [2, "Vas en moto por una ruta rural sin carteles. ¿Máxima?", "110 km/h|90 km/h|80 km/h|130 km/h", "Autos, camionetas y motos: 110."],
+    [4, "En una ruta vas en moto, delante va un colectivo y más adelante un camión. ¿Las máximas de tu moto, el colectivo y el camión, en ese orden?", "110, 90 y 80 km/h|110, 80 y 90 km/h|90, 90 y 80 km/h|130, 90 y 80 km/h", "Moto 110, pasajeros 90, camión 80."],
   ],
   [ // 12 camiones
-    [3, "En zona rural, la máxima para camiones es de 80 km/h.", true, "Camiones y acoplados: 80."],
-    [3, "Una casa rodante acoplada puede ir por la ruta a la misma velocidad que un auto: 110 km/h.", false, "Su máxima es 80."],
-    [4, "Un auto engancha una casa rodante y sale a la ruta. ¿Cuál es la máxima para ese conjunto?", "80 km/h|110 km/h|90 km/h|100 km/h", "Casas rodantes acopladas: 80."],
+    [3, "Vas en moto detrás de un camión en zona rural: la máxima de ese camión es de 80 km/h.", true, "Camiones y acoplados: 80."],
+    [3, "En ruta, un auto que arrastra una casa rodante puede ir a la misma máxima que tu moto: 110 km/h.", false, "Su máxima es 80."],
+    [4, "Vas en moto detrás de un auto que remolca una casa rodante por la ruta. ¿Cuál es la máxima para ese conjunto?", "80 km/h|110 km/h|90 km/h|100 km/h", "Casas rodantes acopladas: 80."],
   ],
   [ // 13 pasajeros
-    [2, "Un ómnibus de larga distancia en ruta tiene una máxima de 90 km/h.", true, "Transporte de pasajeros: 90."],
-    [3, "Los colectivos y los camiones tienen la misma máxima en ruta.", false, "Pasajeros 90, camiones 80."],
-    [4, "¿Cuántos km/h más que un camión puede ir un micro en zona rural?", "10 km/h|20 km/h|30 km/h|Ninguno", "90 − 80."],
+    [2, "Vas en moto detrás de un ómnibus de larga distancia: en ruta su máxima es de 90 km/h.", true, "Transporte de pasajeros: 90."],
+    [3, "En ruta, los colectivos y los camiones que compartís con tu moto tienen la misma máxima.", false, "Pasajeros 90, camiones 80."],
+    [4, "Vas en moto por una ruta rural. ¿Cuántos km/h más que un camión puede ir un micro?", "10 km/h|20 km/h|30 km/h|Ninguno", "90 − 80."],
   ],
   [ // 14 lluvia
     [1, "Con lluvia conviene no superar los 55 km/h.", true, "Para evitar el acuaplaning."],
-    [2, "Llueve fuerte y vas en auto por una ruta de máxima 110. ¿A cuánto conviene ir como mucho?", "55 km/h|110 km/h|90 km/h|80 km/h", "La recomendación vale aunque la máxima sea mayor."],
+    [2, "Llueve fuerte y vas en moto por una ruta de máxima 110. ¿A cuánto conviene ir como mucho?", "55 km/h|110 km/h|90 km/h|80 km/h", "La recomendación vale aunque la máxima sea mayor."],
     [4, "Llueve en una avenida. Comparada con la máxima legal, la velocidad aconsejable bajo lluvia es…", "5 km/h menor (55 frente a 60)|20 km/h menor (40 frente a 60)|Igual, 60 km/h|25 km/h menor (55 frente a 80)", "Avenida 60; lluvia 55."],
   ],
   [ // 15 < 50 autopista
     [2, "Por una autopista no puede circular un vehículo que vaya a menos de 50 km/h.", true, "Está prohibido."],
     [3, "Un tractor que no pasa de 40 km/h puede usar la autopista si va por la derecha.", false, "Los vehículos de menos de 50 km/h no pueden circular en autopista."],
-    [4, "¿Cuál de estos NO puede entrar a una autopista?", "Un vehículo que como mucho alcanza los 45 km/h|Un camión a 80 km/h|Un colectivo a 90 km/h|Una moto a 100 km/h", "Menos de 50 queda afuera."],
+    [4, "¿Cuál de estos NO puede entrar a una autopista?", "Una moto que como mucho alcanza los 45 km/h|Un camión a 80 km/h|Un colectivo a 90 km/h|Una moto a 100 km/h", "Menos de 50 queda afuera."],
   ],
   [ // 16 combos
     [3, "La combinación correcta para una calle es máxima 40 y mínima 20.", true, "40/20."],
@@ -93,11 +93,11 @@ V.velocidad = [
   ],
   [ // 18 avenida escenario
     [1, "Vas en moto por una avenida sin carteles a 55 km/h. ¿Estás dentro del límite?", "Sí, la máxima es 60|No, la máxima es 40|No, la máxima de las motos es 50|Sí, la máxima es 80", "Avenida: 60."],
-    [2, "Un camión va a 65 km/h por una avenida sin carteles. ¿Excede la máxima?", "Sí, la máxima es 60|No, la máxima es 80|No, la máxima es 70|No, los camiones no tienen límite en ciudad", "Avenida: 60."],
-    [4, "En una avenida sin carteles, un auto va a 60 y una moto a 62 km/h. ¿Cuál está en infracción?", "Sólo la moto|Sólo el auto|Los dos|Ninguno", "60 es el máximo permitido; 62 lo supera."],
+    [2, "Vas en moto a 65 km/h por una avenida sin carteles. ¿Excedés la máxima?", "Sí, la máxima es 60|No, la máxima es 80|No, la máxima es 70|No, las motos no tienen límite en avenidas", "Avenida: 60."],
+    [4, "En una avenida sin carteles vas en moto a 62 km/h y un auto va a 60. ¿Quién está en infracción?", "Sólo yo|Sólo el auto|Los dos|Ninguno", "60 es el máximo permitido; 62 lo supera."],
   ],
   [ // 19 calle escenario
-    [1, "Vas en auto por una calle de Olivos sin señalización. ¿Máxima?", "40 km/h|60 km/h|30 km/h|20 km/h", "Calle: 40."],
+    [1, "Vas en moto por una calle de Olivos sin señalización. ¿Máxima?", "40 km/h|60 km/h|30 km/h|20 km/h", "Calle: 40."],
     [2, "Por una calle de barrio sin carteles se puede circular a 60 km/h.", false, "La máxima es 40."],
     [4, "Vas a 38 km/h por una calle y pasás junto a un hospital. ¿Estás en regla?", "No: ahí la máxima es 20 km/h|Sí: la máxima de calles es 40|Sí: la máxima ahí es 40 y la mínima 20|No: la máxima de calles es 30", "Cerca de hospitales: 20."],
   ],
@@ -105,57 +105,57 @@ V.velocidad = [
 
 V.prioridad = [
   [ // 0 derecha
-    [1, "Dos autos llegan a una esquina sin señales ni semáforo. ¿Quién pasa primero?", "El que viene por la derecha|El que viene por la izquierda|El más nuevo|El que toca bocina", "Prioridad de la derecha."],
+    [1, "Llegás en moto a una esquina sin señales ni semáforo al mismo tiempo que otro vehículo. ¿Quién pasa primero?", "El que viene por la derecha|El que viene por la izquierda|El más nuevo|El que toca bocina", "Prioridad de la derecha."],
     [2, "Vas en moto y por tu izquierda llega un auto a una esquina sin señales, de calles iguales. ¿Quién tiene prioridad?", "Yo, porque para el auto vengo por la derecha|El auto, porque es más grande|El auto, porque viene por la izquierda|El que llegue más rápido", "Si el otro está a tu izquierda, vos estás a su derecha."],
-    [4, "Un camión y un auto llegan a la vez a un cruce sin señales. El camión ve al auto a su izquierda. ¿Quién debe ceder?", "El auto|El camión|El que circule más lento|Los dos deben retroceder", "Si el auto está a la izquierda del camión, el camión viene por la derecha del auto."],
+    [4, "Vas en moto y llegás a un cruce sin señales a la vez que un camión, que está a tu izquierda. ¿Quién debe ceder?", "El camión|Yo|El que circule más lento|Los dos deben retroceder", "Si el camión está a tu izquierda, vos venís por su derecha."],
   ],
   [ // 1 pierde la derecha
     [2, "El que viene por tu derecha pero dobla para incorporarse a tu calle, pierde la prioridad.", true, "Al incorporarse a tu vía la pierde."],
-    [3, "Vas en auto y una moto desde tu derecha va a doblar para sumarse a tu calle. ¿Quién tiene prioridad?", "Yo, porque la moto la pierde al incorporarse|La moto, por venir de la derecha|La moto, por ser más chica|Los dos por igual", "Seguir derecho conserva la prioridad; incorporarse la quita."],
-    [4, "Dos camiones por tu derecha: el primero va a cruzar tu calle derecho; el segundo va a doblar hacia tu calle. ¿A cuál le cedés el paso por prioridad de la derecha?", "Sólo al que cruza derecho|Sólo al que va a doblar|A los dos|A ninguno", "El que se incorpora a tu vía pierde la prioridad."],
+    [3, "Vas derecho en moto y un auto desde tu derecha va a doblar para sumarse a tu calle. ¿Quién tiene prioridad?", "Yo, porque el auto la pierde al incorporarse|El auto, por venir de la derecha|El auto, por ser más grande|Los dos por igual", "Seguir derecho conserva la prioridad; incorporarse la quita."],
+    [4, "Vas en moto y por tu derecha llegan dos camiones: el primero va a cruzar tu calle derecho; el segundo va a doblar hacia tu calle. ¿A cuál le cedés el paso por prioridad de la derecha?", "Sólo al que cruza derecho|Sólo al que va a doblar|A los dos|A ninguno", "El que se incorpora a tu vía pierde la prioridad."],
   ],
   [ // 2 principal
     [1, "El que circula por el camino principal tiene prioridad sobre el del secundario.", true, "Manda la arteria principal."],
     [2, "Un camión sale de un camino secundario hacia la ruta principal por la que vas en moto. ¿Quién pasa?", "Yo, por circular por la principal|El camión, por ser más grande|El camión, si viene por mi derecha|El que acelere antes", "Principal antes que secundaria."],
-    [4, "Llegás en auto desde una calle secundaria y por la principal viene una moto por tu izquierda. ¿Quién tiene prioridad?", "La moto, porque circula por la principal|Yo, porque para la moto vengo por la derecha|Yo, porque el auto es más grande|Ninguno, hay que negociarlo", "La regla de la derecha cede ante la vía principal."],
+    [4, "Llegás en moto desde una calle secundaria y por la principal viene un auto por tu izquierda. ¿Quién tiene prioridad?", "El auto, porque circula por la principal|Yo, porque para el auto vengo por la derecha|Yo, porque la moto frena en menos distancia|Ninguno, hay que negociarlo", "La regla de la derecha cede ante la vía principal."],
   ],
   [ // 3 pendiente
     [1, "En una pendiente tiene prioridad quien sube.", true, "Quien asciende."],
-    [2, "Un auto baja y un camión sube por una cuesta donde pasa uno solo. ¿Quién tiene prioridad?", "El camión, porque sube|El auto, porque baja|El auto, porque es más chico|El que viene más rápido", "La prioridad es del que asciende."],
+    [2, "Vas subiendo en moto por una cuesta donde pasa uno solo y de frente baja un camión. ¿Quién tiene prioridad?", "Yo, porque subo|El camión, porque baja|El camión, porque es más grande|El que viene más rápido", "La prioridad es del que asciende."],
     [4, "Vas bajando en moto por una calle empinada y angosta, y de frente suben una bicicleta y un auto. ¿Quién debe ceder?", "Yo, porque bajo|Ellos, porque son más lentos|Ellos, porque voy con impulso|Sólo la bicicleta", "El que desciende cede."],
   ],
   [ // 4 mano obstruida
-    [1, "Hay un camión estacionado tapando tu mano y viene un auto de frente. ¿Quién pasa primero?", "El auto, que tiene su carril libre|Yo, porque llegué antes|El que haga luces|El vehículo más chico", "La obstrucción está en tu carril: esperás."],
+    [1, "Vas en moto, hay un camión estacionado tapando tu mano y viene un auto de frente. ¿Quién pasa primero?", "El auto, que tiene su carril libre|Yo, porque llegué antes|El que haga luces|El vehículo más chico", "La obstrucción está en tu carril: esperás."],
     [2, "Si tu carril está obstruido, tenés prioridad para invadir el contrario.", false, "La prioridad es de quien circula por el carril libre."],
     [4, "Una obra tapa la mano por la que viene un camión; vos vas en moto por la mano libre de enfrente. ¿Quién tiene prioridad?", "Yo, por circular por el carril libre|El camión, porque no puede esquivar fácil|El camión, por ser más grande|Los dos a la vez, porque la moto es angosta", "El tamaño no cambia la regla."],
   ],
   [ // 5 PARE
-    [1, "Llegás en auto a un PARE y no se ve a nadie. ¿Qué hacés?", "Me detengo totalmente y después sigo|Sigo despacio|Sigo si miré bien|Toco bocina y paso", "La detención es total siempre."],
+    [1, "Llegás en moto a un PARE y no se ve a nadie. ¿Qué hacés?", "Me detengo totalmente y después sigo|Sigo despacio|Sigo si miré bien|Toco bocina y paso", "La detención es total siempre."],
     [2, "Frente a una señal de PARE se puede seguir sin frenar del todo si hay buena visibilidad.", false, "Hay que detenerse totalmente."],
     [4, "En un PARE te detenés por completo. ¿Cuándo podés arrancar?", "Cuando no haya peligro|Apenas pasen 2 segundos|Cuando no venga nadie por la derecha, aunque vengan por la izquierda|Cuando el de atrás toque bocina", "Detenerse y seguir sólo sin peligro."],
   ],
   [ // 6 PARE VF
-    [2, "Un camión ante un PARE puede pasar en primera y muy lento sin detenerse.", false, "La detención debe ser total."],
+    [2, "En moto, ante un PARE podés pasar en primera y muy lento, sin detenerte.", false, "La detención debe ser total."],
     [2, "Vas en moto y hacés un PARE apenas reduciendo, sin llegar a frenar porque no viene nadie. ¿Está bien?", "No, la detención debe ser total|Sí, porque no venía nadie|Sí, porque en moto cuesta arrancar|Sí, si mirás a los dos lados", "Sin excepciones."],
     [4, "¿Qué diferencia un PARE de simplemente «tener cuidado»?", "Obliga a detenerse totalmente aunque no venga nadie|Sólo obliga a frenar si viene alguien|Sólo obliga de noche|Obliga a tocar bocina", "Detención total."],
   ],
   [ // 7 emergencia
     [1, "Una ambulancia en emergencia se acerca y vos tenés prioridad por la derecha. ¿Quién pasa?", "La ambulancia|Yo|El que llegue primero|El que tenga verde, siempre", "Emergencias: prioridad siempre."],
     [2, "Los bomberos en una emergencia tienen prioridad de paso.", true, "Ambulancias, bomberos y policía."],
-    [4, "¿Cuál de estos NO tiene la prioridad de emergencia que menciona la guía?", "Un colectivo atrasado|Una ambulancia|Un camión de bomberos|Un móvil policial", "Emergencia: ambulancias, bomberos y policía."],
+    [4, "Vas en moto. ¿Cuál de estos NO tiene la prioridad de emergencia que menciona la guía?", "Un colectivo atrasado|Una ambulancia|Un camión de bomberos|Un móvil policial", "Emergencia: ambulancias, bomberos y policía."],
   ],
   [ // 8 paso a nivel
     [2, "El vehículo que está cruzando un paso a nivel tiene prioridad, venga por la derecha o por la izquierda.", true, "Siempre."],
-    [3, "Un camión cruza las vías viniendo por tu izquierda; vos estás por su derecha. ¿Quién tiene prioridad?", "El camión, porque está cruzando el paso a nivel|Yo, porque vengo por la derecha|El más chico|El que llegue primero a la esquina", "Primero hay que despejar las vías."],
+    [3, "Vas en moto y un camión cruza las vías viniendo por tu izquierda; vos estás por su derecha. ¿Quién tiene prioridad?", "El camión, porque está cruzando el paso a nivel|Yo, porque vengo por la derecha|El más chico|El que llegue primero a la esquina", "Primero hay que despejar las vías."],
     [4, "¿Por qué quien cruza las vías tiene prioridad aunque venga por la izquierda?", "La guía le da siempre prioridad al que cruza un paso a nivel|Porque en los pasos a nivel se circula siempre como en mano única|Porque el tren le traspasa su prioridad al que llega primero|No la tiene: en un paso a nivel sigue rigiendo la derecha", "Regla propia del paso a nivel."],
   ],
   [ // 9 rotonda
     [1, "En una rotonda tiene prioridad quien ya está circulando en ella.", true, "Ley 24.449."],
-    [2, "Vas en auto a entrar a una rotonda y una moto circula dentro, por tu izquierda. ¿Quién pasa?", "La moto, porque ya está en la rotonda|Yo, porque soy más grande|Yo, porque para la moto vengo por la derecha|El que entre más rápido", "Adentro manda."],
-    [4, "Circulás dentro de una rotonda y un camión quiere ingresar por tu derecha. ¿Quién tiene prioridad?", "Yo: en la rotonda no rige la derecha para el que ingresa|El camión, porque viene por mi derecha al querer ingresar|El camión, porque es de mayor porte y le cuesta más frenar|Yo, pero sólo si voy en auto; en moto debo dejarlo entrar", "La prioridad es de quien circula por ella."],
+    [2, "Vas en moto a entrar a una rotonda y un auto circula dentro, por tu izquierda. ¿Quién pasa?", "El auto, porque ya está en la rotonda|Yo, porque la moto entra más rápido|Yo, porque para el auto vengo por la derecha|El que acelere primero", "Adentro manda."],
+    [4, "Circulás en moto dentro de una rotonda y un camión quiere ingresar por tu derecha. ¿Quién tiene prioridad?", "Yo: en la rotonda no rige la derecha para el que ingresa|El camión, porque viene por mi derecha al querer ingresar|El camión, porque es de mayor porte y le cuesta más frenar|Yo, pero sólo si voy más rápido que él", "La prioridad es de quien circula por ella."],
   ],
   [ // 10 peatón
-    [1, "En un cruce sin semáforo ni policía, un peatón está por cruzar. Vas en auto. ¿Qué hacés?", "Me detengo y le cedo el paso|Paso antes que él|Toco bocina|Lo rodeo", "Se cede el paso al peatón."],
+    [1, "En un cruce sin semáforo ni policía, un peatón está por cruzar. Vas en moto. ¿Qué hacés?", "Me detengo y le cedo el paso|Paso antes que él|Toco bocina|Lo rodeo", "Se cede el paso al peatón."],
     [2, "Si venís por la derecha, tenés prioridad también sobre el peatón que va a cruzar.", false, "Sin semáforo ni agente, se le cede el paso."],
     [4, "Vas en moto por una avenida principal, sin semáforo ni policía, y alguien se apresta a cruzar en la esquina. ¿Qué hacés?", "Detengo la marcha y le cedo el paso|Sigo, porque voy por la principal|Sigo si todavía no bajó del cordón y toco bocina|Lo paso por detrás sin frenar", "La vía principal no te da prioridad sobre el peatón."],
   ],
@@ -175,23 +175,23 @@ V.prioridad = [
     [4, "Vas en moto por una ruta. Un peatón que camina correctamente junto a tu carril, ¿cómo lo ves?", "Viene de frente hacia mí|De espaldas, en mi mismo sentido|Caminando por el medio del carril|Cruzando en diagonal", "Sentido contrario al tránsito adyacente."],
   ],
   [ // 14 moto derecha vs camión
-    [2, "Sin señales, un auto llega por tu derecha y una moto por tu izquierda; vas en camión. ¿A quién le cedés el paso?", "Al auto|A la moto|A los dos|A ninguno, porque voy en camión", "Sólo manda el de la derecha."],
-    [3, "Dos autos llegan a un cruce sin señales y uno es mucho más grande. El tamaño le da prioridad.", false, "La prioridad la da venir por la derecha, no el tamaño."],
-    [4, "Vas en auto; por tu derecha llega una moto chica y lenta, que va a seguir derecho, y el cruce no tiene señales. ¿Qué corresponde?", "Cederle el paso a la moto|Pasar primero porque llego antes|Pasar primero porque soy más grande|Tocar bocina para que me ceda", "Ni la velocidad ni el tamaño cambian la regla."],
+    [2, "Vas en moto a una esquina sin señales: un auto llega por tu derecha y un camión por tu izquierda. ¿A quién le cedés el paso?", "Al auto|Al camión|A los dos|A ninguno, porque la moto pasa rápido", "Sólo manda el de la derecha."],
+    [3, "Vas en moto y llegás a un cruce sin señales junto a un camión. Por ser mucho más grande, el camión tiene prioridad.", false, "La prioridad la da venir por la derecha, no el tamaño."],
+    [4, "Vas en moto; por tu derecha llega una bicicleta lenta, que va a seguir derecho, y el cruce no tiene señales. ¿Qué corresponde?", "Cederle el paso a la bicicleta|Pasar primero porque llego antes|Pasar primero porque la moto es más rápida|Tocar bocina para que me ceda", "Ni la velocidad ni el tamaño cambian la regla."],
   ],
   [ // 15 principal vs derecha
     [2, "Si vas por una avenida, un vehículo que sale de una calle secundaria por tu derecha tiene prioridad.", false, "La vía principal tiene prioridad."],
-    [3, "Vas en camión por una ruta principal y un auto llega por tu derecha desde un camino de tierra secundario. ¿Quién pasa?", "Yo, por ir por la principal|El auto, por la derecha|El auto, por ser más chico|El que frene último", "Principal sobre secundaria."],
-    [4, "¿En cuál de estos casos tiene prioridad el vehículo que viene por la IZQUIERDA?", "Cuando circula por la vía principal y el otro por una secundaria|Cuando es un camión y el otro es un vehículo más chico|Cuando circula más rápido y llega antes a la esquina|Cuando es una esquina sin señales entre calles iguales", "La jerarquía de la vía puede pesar más que la derecha."],
+    [3, "Vas en moto por una ruta principal y un auto llega por tu derecha desde un camino de tierra secundario. ¿Quién pasa?", "Yo, por ir por la principal|El auto, por la derecha|El auto, por ser más chico|El que frene último", "Principal sobre secundaria."],
+    [4, "Vas en moto. ¿En cuál de estos casos tiene prioridad un vehículo que viene por tu IZQUIERDA?", "Cuando él circula por la vía principal y vos por una secundaria|Cuando es un camión y vos vas en moto|Cuando circula más rápido y llega antes a la esquina|Cuando es una esquina sin señales entre calles iguales", "La jerarquía de la vía puede pesar más que la derecha."],
   ],
   [ // 16 cuesta angosta
     [2, "En una cuesta angosta, el que baja debe cederle el paso al que sube.", true, "Prioridad al que asciende."],
     [3, "Dos motos se cruzan en una pendiente muy angosta. ¿Quién tiene prioridad?", "La que sube|La que baja|La que viene por la derecha|La que hace luces primero", "Asciende = prioridad."],
-    [4, "Un camión baja cargado y una moto sube por un camino angosto. ¿Quién tiene prioridad?", "La moto, porque sube|El camión, porque le cuesta más frenar|El camión, por tamaño|El que llegue antes a la parte angosta", "La guía sólo mira quién asciende."],
+    [4, "Subís en moto por un camino angosto y de frente baja un camión cargado. ¿Quién tiene prioridad?", "Yo, porque subo|El camión, porque le cuesta más frenar|El camión, por tamaño|El que llegue antes a la parte angosta", "La guía sólo mira quién asciende."],
   ],
   [ // 17 cuándo no rige la derecha
     [3, "La regla de la derecha no se aplica contra un vehículo que está cruzando un paso a nivel.", true, "Él tiene prioridad."],
-    [3, "¿Cuál de estas situaciones se resuelve por la regla de la derecha?", "Dos autos en una esquina sin señales, de calles iguales|Un auto y un tren de autos cruzando un paso a nivel|Una ambulancia en emergencia y un auto|Un auto en la rotonda y otro que quiere entrar", "En las otras hay una regla específica."],
+    [3, "¿Cuál de estas situaciones se resuelve por la regla de la derecha?", "Tu moto y un auto en una esquina sin señales, de calles iguales|Tu moto y un tren cruzando un paso a nivel|Tu moto y una ambulancia en emergencia|Tu moto en la rotonda y un auto que quiere entrar", "En las otras hay una regla específica."],
     [4, "¿En cuál de estos casos pierde su prioridad el que viene por la derecha?", "Cuando dobla para incorporarse a tu calle|Cuando es más chico|Cuando circula más lento|Cuando no toca bocina", "Incorporarse a tu vía le quita la prioridad."],
   ],
 ];
@@ -204,13 +204,13 @@ V.semaforos = [
   ],
   [ // 1 amarillo intermitente
     [1, "La luz amarilla intermitente sola indica circular con precaución.", true, "Cruce peligroso o semáforo que no funciona bien."],
-    [2, "Llegás en auto a un semáforo que sólo parpadea en amarillo. ¿Qué hacés?", "Cruzo con precaución|Me detengo hasta que se ponga verde|Acelero|Cruzo sin mirar porque no hay rojo", "Precaución."],
+    [2, "Llegás en moto a un semáforo que sólo parpadea en amarillo. ¿Qué hacés?", "Cruzo con precaución|Me detengo hasta que se ponga verde|Acelero|Cruzo sin mirar porque no hay rojo", "Precaución."],
     [4, "¿Cuál es la diferencia entre amarillo intermitente y rojo intermitente?", "Con amarillo circulo con precaución; con rojo me detengo totalmente|Con los dos me detengo totalmente, miro y recién sigo|Con amarillo me detengo; con rojo paso con precaución|Con los dos paso con precaución, sin necesidad de frenar", "Rojo intermitente funciona como un PARE."],
   ],
   [ // 2 rojo intermitente
     [1, "Ante una roja intermitente hay que detenerse por completo.", true, "Y seguir sólo si no hay peligro."],
     [2, "Con luz roja intermitente se puede pasar sin detenerse si no viene nadie.", false, "La detención debe ser total."],
-    [4, "Vas en camión, el semáforo parpadea en rojo, te detenés y mirás: no hay peligro. ¿Qué hacés?", "Continúo la marcha|Espero a que aparezca el verde|Espero a un inspector|Retrocedo y busco otra calle", "No hay que esperar el verde."],
+    [4, "Vas en moto, el semáforo parpadea en rojo, te detenés y mirás: no hay peligro. ¿Qué hacés?", "Continúo la marcha|Espero a que aparezca el verde|Espero a un inspector|Retrocedo y busco otra calle", "No hay que esperar el verde."],
   ],
   [ // 3 roja intermitente = PARE
     [2, "Una roja intermitente obliga a lo mismo que una señal de PARE.", true, "Detención total."],
@@ -224,12 +224,12 @@ V.semaforos = [
   ],
   [ // 5 verde sin espacio
     [2, "Con verde podés entrar a la bocacalle aunque no haya lugar del otro lado.", false, "No está permitido iniciar el cruce."],
-    [2, "Vas en auto, tenés verde y la fila de enfrente está trabada ocupando la salida. ¿Qué hacés?", "Espero antes del cruce|Avanzo hasta el medio|Me meto en la senda peatonal|Paso por la mano contraria", "Sólo se cruza si se puede completar."],
+    [2, "Vas en moto, tenés verde y la fila de enfrente está trabada ocupando la salida. ¿Qué hacés?", "Espero antes del cruce|Avanzo hasta el medio|Me meto en la senda peatonal|Paso por la mano contraria", "Sólo se cruza si se puede completar."],
     [4, "Verde encendido, no vienen vehículos cruzando, pero no hay espacio para completar el cruce y sos una moto que entraría apretada. ¿Qué corresponde?", "No iniciar el cruce si no puedo cruzar totalmente|Cruzar, porque las motos entran en cualquier hueco|Cruzar y quedar sobre la senda|Cruzar, porque el verde me da derecho", "El verde no autoriza a quedar trabado."],
   ],
   [ // 6 amarillo dentro
     [2, "Si el semáforo cambia a amarillo cuando ya estás en la bocacalle, completás el cruce.", true, "Detenerte obstruiría."],
-    [3, "Un camión ya está dentro del cruce y aparece el amarillo. ¿Qué debe hacer?", "Seguir hasta completar el cruce|Frenar en el lugar|Retroceder hasta la línea|Detenerse sobre la senda peatonal", "No obstruir."],
+    [3, "Ya estás con la moto dentro del cruce y aparece el amarillo. ¿Qué tenés que hacer?", "Seguir hasta completar el cruce|Frenar en el lugar|Retroceder hasta la línea|Detenerse sobre la senda peatonal", "No obstruir."],
     [4, "¿Por qué no hay que frenar si el amarillo te agarra dentro de la bocacalle?", "Porque podés obstruir la senda peatonal y el cruce|Porque el amarillo te da prioridad sobre el que tiene verde|Porque el rojo tarda diez segundos en encenderse y alcanza|Porque frenar está prohibido mientras la luz está amarilla", "Completar y despejar."],
   ],
   [ // 7 peatones terminando
@@ -244,7 +244,7 @@ V.semaforos = [
   ],
   [ // 9 amarillo antes de entrar
     [1, "Si aparece el amarillo antes de entrar al cruce y podés frenar, frenás.", true, "No se inicia el cruce en amarillo."],
-    [2, "Vas en auto, todavía lejos de la esquina, y el semáforo pasa a amarillo. ¿Qué hacés?", "Freno antes del cruce|Acelero para pasar|Sigo igual, es amarillo|Toco bocina y cruzo", "Hay distancia para detenerse."],
+    [2, "Vas en moto, todavía lejos de la esquina, y el semáforo pasa a amarillo. ¿Qué hacés?", "Freno antes del cruce|Acelero para pasar|Sigo igual, es amarillo|Toco bocina y cruzo", "Hay distancia para detenerse."],
     [4, "Dos situaciones: A) el amarillo aparece antes de entrar y podés frenar; B) aparece cuando ya estás en la bocacalle. ¿Qué hacés?", "En A freno; en B completo el cruce|En las dos freno|En las dos acelero|En A acelero; en B freno", "La clave es si ya entraste."],
   ],
 ];
