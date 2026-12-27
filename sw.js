@@ -1,6 +1,6 @@
-const CACHE = "bonamoto-v3";
+const CACHE = "bonamoto-v4";
 const SENALES = 217;
-const ASSETS = ["./", "./index.html", "./manifest.json", "./tema.js", "./config.js", "./preguntas.js", "./estudio.js",
+const ASSETS = ["./", "./index.html", "./manifest.json", "./tema.js", "./config.js", "./preguntas.js", "./variantes1.js", "./variantes2.js", "./variantes3.js", "./variantes4.js", "./variantes5.js", "./estudio.js",
   "./senales.js", "./motor.js", "./sync.js", "./app.js", "./vendor/supabase.js", "./icons/icon-192.png"]
   .concat(Array.from({ length: SENALES }, (_, i) => `./senales/s${String(i).padStart(3, "0")}.webp`));
 

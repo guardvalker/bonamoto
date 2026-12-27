@@ -56,7 +56,7 @@ p{margin:6px 0}
 .btn.link{background:none;color:var(--accent);padding:8px}
 .btn.izq{text-align:left;padding-left:0;margin-top:0}
 .btn:disabled{opacity:.4}
-.seg{display:flex;gap:6px;margin:8px auto 10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px auto 10px}
 .seg button{flex:1;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-size:14px}
 .seg button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
 input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;margin-top:8px}
@@ -118,8 +118,14 @@ blockquote{margin:10px 0;padding:8px 12px;border-left:4px solid var(--line);colo
 <dialog id="dlg"></dialog>
 <script>
   // Al publicar cambios: subir APP_VERSION, sumar entrada al CHANGELOG y subir CACHE en sw.js.
-  window.APP_VERSION = "1.1.0";
+  window.APP_VERSION = "1.2.0";
   window.CHANGELOG = [
+    ["1.2.0", "27/12/2026", [
+      "Muchas más preguntas: cada una tiene ahora al menos 4 versiones, con otros vehículos y situaciones.",
+      "Nueva dificultad: Muy difícil.",
+      "Más preguntas de verdadero o falso.",
+      "Preguntas redactadas de forma más clara."
+    ]],
     ["1.1.0", "26/12/2026", [
       "Colores más claros y con más contraste, para leer mejor.",
       "Modo día, noche o automático (botón arriba a la derecha).",
@@ -140,6 +146,11 @@ blockquote{margin:10px 0;padding:8px 12px;border-left:4px solid var(--line);colo
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script src="preguntas.js"></script>
+<script src="variantes1.js"></script>
+<script src="variantes2.js"></script>
+<script src="variantes3.js"></script>
+<script src="variantes4.js"></script>
+<script src="variantes5.js"></script>
 <script src="estudio.js"></script>
 <script src="senales.js"></script>
 <script src="motor.js"></script>
