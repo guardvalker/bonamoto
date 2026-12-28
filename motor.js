@@ -2,15 +2,16 @@
 // entre dispositivos. La consumen app.js y los tests (node).
 (function (root) {
   const TOTAL = 40;
-  const SENALES_POR_EXAMEN = 8;
+  const SENALES_POR_EXAMEN = 15; // como el examen real: 15 de 40
 
-  // teoria: cuántas preguntas de cada nivel; vf: cuántas de ellas son verdadero/falso.
+  // teoria: cuántas preguntas de cada nivel.
   const NIVELES = {
-    facil:   { nombre: "Fácil",   teoria: { 1: 24, 2: 8,  3: 0,  4: 0 },  vf: 8,  opciones: 3, desc: "Conceptos básicos, 3 opciones por pregunta y señales más comunes." },
-    medio:   { nombre: "Medio",   teoria: { 1: 8,  2: 18, 3: 6,  4: 0 },  vf: 8,  opciones: 4, desc: "Parecido al examen real: 4 opciones, verdadero o falso y de todo un poco." },
-    dificil: { nombre: "Difícil", teoria: { 1: 3,  2: 11, 3: 18, 4: 0 },  vf: 8,  opciones: 4, desc: "Números finos, casos combinados y señales parecidas entre sí." },
-    muy:     { nombre: "Muy difícil", teoria: { 1: 0, 2: 0, 3: 6, 4: 26 }, vf: 7, opciones: 4, desc: "Preguntas con trampa, casos encadenados, opciones casi iguales y señales de la misma familia." },
+    facil:   { nombre: "Fácil",   teoria: { 1: 19, 2: 6,  3: 0 },  opciones: 3, desc: "Conceptos básicos, 3 opciones por pregunta y señales más comunes." },
+    medio:   { nombre: "Medio",   teoria: { 1: 7,  2: 13, 3: 5 },  opciones: 4, desc: "Parecido al examen real: preguntas directas y muchas señales." },
+    dificil: { nombre: "Difícil", teoria: { 1: 2,  2: 8,  3: 15 }, opciones: 4, desc: "Números finos y señales parecidas entre sí." },
   };
+  // Exámenes viejos pueden tener un nivel que ya no existe.
+  const nombreNivel = (n) => (NIVELES[n] ? NIVELES[n].nombre : "Muy difícil");
   const SENALES_COMUNES = ["prohibicion", "restriccion", "prioridad", "via", "riesgo", "peligro"];
 
   const azar = (n) => Math.floor(Math.random() * n);
@@ -19,9 +20,6 @@
     for (let i = r.length - 1; i > 0; i--) { const j = azar(i + 1); [r[i], r[j]] = [r[j], r[i]]; }
     return r;
   }
-
-  const VF = "¿Verdadero o falso? ";
-  const esVF = (p) => p.texto.startsWith(VF);
 
   // Suma a las preguntas originales sus variantes (variantes*.js). Una variante
   // hereda el grupo de su original: nunca salen dos versiones en el mismo examen.
@@ -33,9 +31,7 @@
         const id = tema + ":" + i;
         out[id] = { id, tema, nivel, texto, ops: [ok, ...mal], expl, grupo: grupo || id };
         (((root.VARIANTES || {})[tema] || [])[i] || []).forEach(([n, t, resp, e], k) => {
-          const vf = typeof resp === "boolean";
-          const ops = vf ? (resp ? ["Verdadero", "Falso"] : ["Falso", "Verdadero"]) : resp.split("|");
-          out[id + "." + k] = { id: id + "." + k, tema, nivel: n, texto: vf ? VF + t : t, ops, expl: e, grupo: grupo || id };
+          out[id + "." + k] = { id: id + "." + k, tema, nivel: n, texto: t, ops: resp.split("|"), expl: e, grupo: grupo || id };
         });
       });
     }
@@ -71,20 +67,15 @@
       }
     };
     const teoricas = TOTAL - SENALES_POR_EXAMEN;
-    const de = (n, vf) => porNovedad(todas.filter((p) => p.nivel === n && esVF(p) === vf), vistas, (p) => p.id);
-    for (const n of [4, 3, 2, 1]) {
-      const cuantasVF = Math.round((cfg.teoria[n] * cfg.vf) / teoricas);
-      tomar(de(n, true), cuantasVF, 6);
-      tomar(de(n, false), cfg.teoria[n] - cuantasVF, 6);
-    }
+    const de = (n) => porNovedad(todas.filter((p) => p.nivel === n), vistas, (p) => p.id);
+    for (const n of [3, 2, 1]) tomar(de(n), cfg.teoria[n], 5);
     // Si algo quedó sin llenar, se completa con los niveles propios de la dificultad.
-    const propias = todas.filter((p) => cfg.teoria[p.nivel] && !esVF(p));
+    const propias = todas.filter((p) => cfg.teoria[p.nivel]);
     tomar(porNovedad(propias, vistas, (p) => p.id), teoricas - elegidas.length, 40);
 
     const items = elegidas.map((p) => {
       const malas = mezclar(p.ops.map((_, i) => i).slice(1)).slice(0, cfg.opciones - 1);
-      // En verdadero/falso el orden no se mezcla: "Verdadero" va siempre arriba.
-      const o = esVF(p) ? [0, 1].sort((a, b) => (p.ops[a] === "Verdadero" ? -1 : 1)) : mezclar([0, ...malas]);
+      const o = mezclar([0, ...malas]);
       return { q: p.id, o, r: null };
     });
 
@@ -102,7 +93,10 @@
         if (malas.length === cfg.opciones - 1) break;
         if (!malas.some((m) => m.n === x.n)) malas.push(x);
       }
-      items.push({ q: "s:" + s.id, op: mezclar([s.id, ...malas.map((m) => m.id)]), r: null });
+      const item = { q: "s:" + s.id, op: mezclar([s.id, ...malas.map((m) => m.id)]), r: null };
+      // La mitad, como en el examen, pide marcar el dibujo (opciones en imagen).
+      if (azar(2)) item.m = "img";
+      items.push(item);
     }
     return {
       id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8),
@@ -110,19 +104,30 @@
     };
   }
 
+  const TEXTOS_SENAL = ["Significado de la señal:", "Nombre de la señal:", "¿Cuál es el significado de la señal?"];
+  const pedirSenal = (s) =>
+    s.c === "servicios" ? "Marque la señal informativa de " + s.n.toLowerCase() :
+    s.c === "prohibicion" || s.c === "restriccion" ? "¿Qué señal indica «" + s.n + "»?" :
+    "Indique la señal de «" + s.n + "»";
+
   // Convierte un item guardado en algo mostrable: texto, opciones, índice correcto.
   function detalle(item, idx) {
     if (item.q.startsWith("s:")) {
       const s = idx.senal[item.q.slice(2)];
       if (!s) return null;
+      const porImagen = item.m === "img";
       return {
-        tema: "simbolos", img: s.id, texto: "¿Qué indica esta señal?",
+        tema: "simbolos", img: porImagen ? null : s.id,
+        texto: porImagen ? pedirSenal(s) : TEXTOS_SENAL[Number(s.id.slice(1)) % TEXTOS_SENAL.length],
         opciones: item.op.map((id) => (idx.senal[id] ? idx.senal[id].n : "—")),
+        imagenes: porImagen ? item.op : null,
         correcta: item.op.indexOf(s.id), expl: s.n + (s.k ? " (" + s.k + ")" : "") + ": " + s.d,
       };
     }
     const p = idx.preg[item.q];
     if (!p) return null;
+    // La pregunta cambió desde que se rindió y ya no tiene esa opción.
+    if (item.o.some((i) => p.ops[i] === undefined)) return null;
     return { tema: p.tema, texto: p.texto, opciones: item.o.map((i) => p.ops[i]), correcta: item.o.indexOf(0), expl: p.expl };
   }
 
@@ -179,5 +184,5 @@
     return JSON.stringify(x);
   }
 
-  root.Motor = { TOTAL, NIVELES, banco, armarExamen, detalle, corregir, informe, fusionar, vacio, canon };
+  root.Motor = { TOTAL, NIVELES, nombreNivel, banco, armarExamen, detalle, corregir, informe, fusionar, vacio, canon };
 })(typeof window !== "undefined" ? window : globalThis);

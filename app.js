@@ -47,7 +47,7 @@
     if (ex) {
       const resp = ex.items.filter((i) => i.r !== null).length;
       h += `<section class="card destacada"><h2>Examen en curso</h2>
-        <p>${M.NIVELES[ex.nivel].nombre} · ${resp} de ${ex.items.length} respondidas · empezado ${fecha(ex.inicio)}</p>
+        <p>${M.nombreNivel(ex.nivel)} · ${resp} de ${ex.items.length} respondidas · empezado ${fecha(ex.inicio)}</p>
         <button class="btn" data-a="continuar">Continuar</button>
         <button class="btn link" data-a="descartar">Descartar</button></section>`;
     }
@@ -66,7 +66,7 @@
 
   function filaIntento(it) {
     const r = M.corregir(it, idx);
-    return `<a class="fila" href="#informe/${esc(it.id)}"><span>${fecha(it.fin)}<small>${M.NIVELES[it.nivel].nombre} · ${r.bien} bien, ${r.mal} mal</small></span>
+    return `<a class="fila" href="#informe/${esc(it.id)}"><span>${fecha(it.fin)}<small>${M.nombreNivel(it.nivel)} · ${r.bien} bien, ${r.mal} mal</small></span>
       <b style="color:${color(r.pct)}">${r.pct}%</b></a>`;
   }
 
@@ -78,11 +78,11 @@
     const d = M.detalle(item, idx) || { texto: "Pregunta no disponible en esta versión.", opciones: [] };
     const resp = ex.items.filter((i) => i.r !== null).length;
     const ultima = ex.pos === ex.items.length - 1;
-    return `<div class="progreso"><span>Pregunta ${ex.pos + 1} de ${ex.items.length}</span><span>${M.NIVELES[ex.nivel].nombre}</span></div>
+    return `<div class="progreso"><span>Pregunta ${ex.pos + 1} de ${ex.items.length}</span><span>${M.nombreNivel(ex.nivel)}</span></div>
       <div class="pista"><i style="width:${(resp * 100) / ex.items.length}%"></i></div>
       <h2 class="preg">${esc(d.texto)}</h2>
       ${d.img ? `<img class="senal-grande" src="${img(d.img)}" alt="Señal a identificar">` : ""}
-      <div class="opciones">${d.opciones.map((o, i) => `<button data-a="responder" data-v="${i}" class="${item.r === i ? "on" : ""}">${esc(o)}</button>`).join("")}</div>
+      <div class="opciones ${d.imagenes ? "con-img" : ""}">${d.opciones.map((o, i) => `<button data-a="responder" data-v="${i}" class="${item.r === i ? "on" : ""}" ${d.imagenes ? `aria-label="Opción ${i + 1}"` : ""}>${d.imagenes ? `<img src="${img(d.imagenes[i])}" alt="">` : esc(o)}</button>`).join("")}</div>
       <div class="nav-ex"><button class="btn sec" data-a="ir" data-v="${ex.pos - 1}" ${ex.pos ? "" : "disabled"}>Anterior</button>
         ${ultima ? `<button class="btn" data-a="terminar">Terminar</button>` : `<button class="btn" data-a="ir" data-v="${ex.pos + 1}">Siguiente</button>`}</div>
       <div class="grilla">${ex.items.map((it, i) => `<button data-a="ir" data-v="${i}" class="${it.r !== null ? "resp" : ""} ${i === ex.pos ? "act" : ""}">${i + 1}</button>`).join("")}</div>
@@ -99,7 +99,7 @@
       .filter((x) => filtroRevision === "todas" || (filtroRevision === "bien") === (x.item.r === x.d.correcta));
     return `<section class="card centro"><div class="anillo" style="--p:${r.pct};--c:${color(r.pct)}"><b>${r.pct}%</b></div>
         <h2>${frase}</h2><p><span class="ok">✔ ${r.bien} correctas</span> · <span class="bad">✘ ${r.mal} incorrectas</span></p>
-        <p class="dim">${M.NIVELES[it.nivel].nombre} · ${fecha(it.fin)} · ${Math.max(1, Math.round((it.fin - it.inicio) / 60000))} min</p></section>
+        <p class="dim">${M.nombreNivel(it.nivel)} · ${fecha(it.fin)} · ${Math.max(1, Math.round((it.fin - it.inicio) / 60000))} min</p></section>
       <section class="card"><h2>Por tema</h2>${Object.entries(r.temas).sort((a, b) => a[1].bien / a[1].total - b[1].bien / b[1].total)
         .map(([t, v]) => barra(enlaceTema(t), v.bien, v.total)).join("")}</section>
       <div class="seg">${[["mal", "Incorrectas"], ["bien", "Correctas"], ["todas", "Todas"]].map(([k, n]) => `<button data-a="filtro" data-v="${k}" class="${filtroRevision === k ? "on" : ""}">${n}</button>`).join("")}</div>
@@ -118,8 +118,9 @@
     return `<article class="card rev ${ok ? "es-ok" : "es-mal"}">
       <h3>${num ? num + ". " : ""}${esc(d.texto)}</h3>
       ${d.img ? `<img class="senal-media" src="${img(d.img)}" alt="">` : ""}
-      ${ok ? "" : `<p class="bad">✘ ${r === null ? "Sin responder" : "Respondiste: " + esc(d.opciones[r])}</p>`}
+      ${ok ? "" : `<p class="bad">✘ ${r === null ? "Sin responder" : "Respondiste: " + esc(d.opciones[r])}</p>${d.imagenes && r !== null ? `<img class="senal-media" src="${img(d.imagenes[r])}" alt="">` : ""}`}
       <p class="ok">✔ ${esc(d.opciones[d.correcta])}</p>
+      ${d.imagenes ? `<img class="senal-media" src="${img(d.imagenes[d.correcta])}" alt="">` : ""}
       <p class="dim">${esc(d.expl)}</p>${pie || ""}</article>`;
   }
 

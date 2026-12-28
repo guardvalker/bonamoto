@@ -124,6 +124,7 @@ ${ej("Cuando el auto de adelante pasa un poste, contá “mil uno, mil dos”. S
 <h3>Cómo frenar</h3>
 <p>Presión suave al principio y creciente. La guía dice: <b>primero el pedal y después la maneta</b> del manubrio.</p>
 <div class="ojo"><b>En la calle</b><p>Respondé eso en el examen. Manejando, se usan los dos frenos casi a la vez y el delantero es el que más frena: apretalo de forma progresiva, nunca de golpe.</p></div>
+${ojo("Frenada de emergencia (para evitar un choque): <b>freno y embrague al mismo tiempo</b>. Así salió en el examen.")}
 ` },
 { id: "senalizacion", icono: "🚧", nombre: "Marcas y señales especiales", html: `
 <p>El detalle de cada símbolo está en la pestaña <a href="#senales">Señales</a>.</p>

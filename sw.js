@@ -1,4 +1,4 @@
-const CACHE = "bonamoto-v7";
+const CACHE = "bonamoto-v8";
 // La lista de señales tiene huecos en la numeración: se toma de senales.js.
 self.window = self;
 importScripts("./senales.js");
