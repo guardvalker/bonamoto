@@ -1,8 +1,10 @@
-const CACHE = "bonamoto-v5";
-const SENALES = 217;
+const CACHE = "bonamoto-v6";
+// La lista de señales tiene huecos en la numeración: se toma de senales.js.
+self.window = self;
+importScripts("./senales.js");
 const ASSETS = ["./", "./index.html", "./manifest.json", "./tema.js", "./config.js", "./preguntas.js", "./variantes1.js", "./variantes2.js", "./variantes3.js", "./variantes4.js", "./variantes5.js", "./estudio.js",
   "./senales.js", "./motor.js", "./sync.js", "./app.js", "./vendor/supabase.js", "./icons/icon-192.png"]
-  .concat(Array.from({ length: SENALES }, (_, i) => `./senales/s${String(i).padStart(3, "0")}.webp`));
+  .concat(self.SENALES.s.map((s) => `./senales/${s.id}.webp`));
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))));

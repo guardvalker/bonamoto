@@ -165,7 +165,7 @@
   function senales() {
     return `<input id="buscar" type="search" placeholder="Buscar señal…" value="${esc(busqueda)}" aria-label="Buscar señal">
       <div id="lista-senales">${listaSenales()}</div>
-      <p class="dim centro">Fuente: cuadernillo de la ANSV, “Sistema de Señalización Vial Uniforme” (Anexo L, Dto. 779/95). Las señales agregadas después (Dto. 196/2025) no están incluidas.</p>`;
+      <p class="dim centro">Fuente: folleto de señales de tránsito de la Municipalidad de Vicente López.</p>`;
   }
 
   function cuenta() {
